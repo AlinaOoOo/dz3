@@ -1,0 +1,74 @@
+#include <iostream>
+#include <iomanip>
+#include <vector>
+
+using namespace std;
+
+const int MAX_N = 100;
+
+int main() {
+    setlocale(LC_ALL,"Russian");
+    int n;
+    cout << "Введите количество узлов: ";
+    cin >> n;
+    n = n - 1;
+
+    double X[MAX_N], Y[MAX_N];
+    cout << "Введите координаты узлов (x y):" << endl;
+    for (int i = 0; i <= n; i++) cin >> X[i] >> Y[i];
+
+    double x_find;
+    cout << "Введите x для поиска: ";
+    cin >> x_find;
+
+
+    double L_n = 0.0;
+    for (int i = 0; i <= n; i++) {
+        double l_i = 1.0;
+        for (int j = 0; j <= n; j++) {
+            if (i != j) l_i *= (x_find - X[j]) / (X[i] - X[j]);
+        }
+        L_n += Y[i] * l_i;
+    }
+
+    cout << fixed << setprecision(4);
+    cout << "\n" << endl;
+    cout << "L(" << x_find << ") = " << L_n << endl;
+    cout << "\n" << endl;
+
+   
+    cout << "X_line\tY_line\tX_nodes\tY_nodes\tX_find\tY_find" << endl;
+
+    double start = X[0];
+    double end = X[n];
+    int points_count = 40;
+    double step = (end - start) / (points_count - 1);
+
+    for (int k = 0; k < points_count; k++) {
+        double x_cur = start + k * step;
+        double y_cur = 0.0;
+        
+        for (int i = 0; i <= n; i++) {
+            double l_i = 1.0;
+            for (int j = 0; j <= n; j++) {
+                if (i != j) l_i *= (x_cur - X[j]) / (X[i] - X[j]);
+            }
+            y_cur += Y[i] * l_i;
+        }
+
+
+        cout << x_cur << "\t" << y_cur << "\t";
+        
+      
+        if (k < n + 1) cout << X[k] << "\t" << Y[k] << "\t";
+        else cout << "\t\t";
+        
+    
+        if (k == 0) cout << x_find << "\t" << L_n;
+        
+        cout << endl;
+    }
+ 
+
+    return 0;
+}
